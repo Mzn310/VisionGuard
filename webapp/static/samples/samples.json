@@ -1,0 +1,276 @@
+{
+ "description": "30 MVTec AD images (1 good + 1 defective per category) that neither model was trained on. Selected by reproducing the seeded splits of Product.ipynb (segmentation) and Vision.ipynb (classifier).",
+ "license": "MVTec AD - CC BY-NC-SA 4.0 (non-commercial)",
+ "samples": [
+  {
+   "file": "bottle_good.webp",
+   "category": "bottle",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "bottle/train/good/013.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "bottle_broken_large.webp",
+   "category": "bottle",
+   "truth": "Defective",
+   "defect_type": "broken_large",
+   "mvtec_source": "bottle/test/broken_large/013.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "cable_good.webp",
+   "category": "cable",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "cable/train/good/079.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "cable_bent_wire.webp",
+   "category": "cable",
+   "truth": "Defective",
+   "defect_type": "bent_wire",
+   "mvtec_source": "cable/test/bent_wire/012.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "capsule_good.webp",
+   "category": "capsule",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "capsule/train/good/040.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "capsule_scratch.webp",
+   "category": "capsule",
+   "truth": "Defective",
+   "defect_type": "scratch",
+   "mvtec_source": "capsule/test/scratch/020.png",
+   "segmenter_split": "test split",
+   "classifier_split": "val"
+  },
+  {
+   "file": "carpet_good.webp",
+   "category": "carpet",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "carpet/train/good/262.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "carpet_thread.webp",
+   "category": "carpet",
+   "truth": "Defective",
+   "defect_type": "thread",
+   "mvtec_source": "carpet/test/thread/013.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "grid_good.webp",
+   "category": "grid",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "grid/train/good/263.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "grid_broken.webp",
+   "category": "grid",
+   "truth": "Defective",
+   "defect_type": "broken",
+   "mvtec_source": "grid/test/broken/001.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "hazelnut_good.webp",
+   "category": "hazelnut",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "hazelnut/train/good/032.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "hazelnut_crack.webp",
+   "category": "hazelnut",
+   "truth": "Defective",
+   "defect_type": "crack",
+   "mvtec_source": "hazelnut/test/crack/016.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "leather_good.webp",
+   "category": "leather",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "leather/train/good/177.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "leather_color.webp",
+   "category": "leather",
+   "truth": "Defective",
+   "defect_type": "color",
+   "mvtec_source": "leather/test/color/013.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "metal_nut_good.webp",
+   "category": "metal_nut",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "metal_nut/train/good/004.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "metal_nut_flip.webp",
+   "category": "metal_nut",
+   "truth": "Defective",
+   "defect_type": "flip",
+   "mvtec_source": "metal_nut/test/flip/005.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "pill_good.webp",
+   "category": "pill",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "pill/train/good/005.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "pill_color.webp",
+   "category": "pill",
+   "truth": "Defective",
+   "defect_type": "color",
+   "mvtec_source": "pill/test/color/016.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "screw_good.webp",
+   "category": "screw",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "screw/test/good/003.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "screw_scratch_neck.webp",
+   "category": "screw",
+   "truth": "Defective",
+   "defect_type": "scratch_neck",
+   "mvtec_source": "screw/test/scratch_neck/022.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "tile_good.webp",
+   "category": "tile",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "tile/train/good/202.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "tile_glue_strip.webp",
+   "category": "tile",
+   "truth": "Defective",
+   "defect_type": "glue_strip",
+   "mvtec_source": "tile/test/glue_strip/005.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "toothbrush_good.webp",
+   "category": "toothbrush",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "toothbrush/test/good/001.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "toothbrush_defective.webp",
+   "category": "toothbrush",
+   "truth": "Defective",
+   "defect_type": "defective",
+   "mvtec_source": "toothbrush/test/defective/014.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "transistor_good.webp",
+   "category": "transistor",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "transistor/test/good/049.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "transistor_cut_lead.webp",
+   "category": "transistor",
+   "truth": "Defective",
+   "defect_type": "cut_lead",
+   "mvtec_source": "transistor/test/cut_lead/005.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "wood_good.webp",
+   "category": "wood",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "wood/train/good/071.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "wood_scratch.webp",
+   "category": "wood",
+   "truth": "Defective",
+   "defect_type": "scratch",
+   "mvtec_source": "wood/test/scratch/005.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  },
+  {
+   "file": "zipper_good.webp",
+   "category": "zipper",
+   "truth": "Good",
+   "defect_type": "good",
+   "mvtec_source": "zipper/train/good/230.png",
+   "segmenter_split": "never used",
+   "classifier_split": "test"
+  },
+  {
+   "file": "zipper_fabric_interior.webp",
+   "category": "zipper",
+   "truth": "Defective",
+   "defect_type": "fabric_interior",
+   "mvtec_source": "zipper/test/fabric_interior/005.png",
+   "segmenter_split": "test split",
+   "classifier_split": "test"
+  }
+ ]
+}

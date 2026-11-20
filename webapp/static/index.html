@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisionGuard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script>
+    /* apply the saved theme before first paint (default: soft dark) */
+    try { if (localStorage.getItem("vg-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (_) {}
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5Zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+    <span>VisionGuard</span>
+    <small>Industrial defect inspection · MVTec AD</small>
+  </div>
+  <div class="top-right">
+    <div id="status" class="status loading">Loading models…</div>
+    <button id="theme-toggle" class="theme-toggle" title="Switch light / dark" aria-label="Switch light / dark theme"></button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="inspect">Inspect</button>
+  <button class="tab" data-tab="lighting">Lighting Test</button>
+  <button class="tab" data-tab="batch">Batch Evaluation</button>
+  <button class="tab" data-tab="about">Models &amp; Pipeline</button>
+</nav>
+
+<main>
+  <!-- ============================ INSPECT ============================ -->
+  <section id="tab-inspect" class="panel active">
+    <div class="layout">
+      <aside class="card controls">
+        <h2>1 · Image</h2>
+        <label class="drop" id="drop-inspect">
+          <input type="file" id="file-inspect" accept="image/*" hidden>
+          <span class="drop-text">Drop an image here or <u>browse</u></span>
+          <img id="preview-inspect" alt="" hidden>
+        </label>
+
+        <div class="samples-head">
+          <h2>Test samples</h2>
+          <div class="presets" style="margin:0;flex-wrap:nowrap">
+            <button class="chip on" data-filter="all">All</button>
+            <button class="chip" data-filter="Good">Good</button>
+            <button class="chip" data-filter="Defective">Defect</button>
+          </div>
+        </div>
+        <div class="samples" id="samples-inspect"></div>
+        <div class="legend-dots"><span class="g">good</span><span class="d">defective</span><span class="note">unseen in training</span></div>
+
+        <h2>2 · Settings</h2>
+        <div class="field">
+          <label for="category">Product category</label>
+          <select id="category"></select>
+          <p class="hint">“Auto” uses the 15-class Product Classifier to pick the category (and therefore the inspection area).</p>
+        </div>
+
+        <div class="field">
+          <label for="conf">Defect confidence threshold <b id="conf-val">0.090</b></label>
+          <input type="range" id="conf" min="0.005" max="0.6" step="0.005" value="0.09">
+          <div class="presets">
+            <button class="chip" data-conf="0.09">V4 locked · 0.09</button>
+            <button class="chip" data-conf="0.05">V1 locked · 0.05</button>
+            <button class="chip" data-conf="0.25">YOLO default · 0.25</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sev">Severity threshold (affected area) <b id="sev-val">5.0%</b></label>
+          <input type="range" id="sev" min="0.5" max="30" step="0.5" value="5">
+          <p class="hint">Coverage below → <b>Minor</b>, at or above → <b>Severe</b>. Detection alone decides PASS / REJECT.</p>
+        </div>
+
+        <div class="field">
+          <label for="iou">NMS IoU <b id="iou-val">0.70</b></label>
+          <input type="range" id="iou" min="0.3" max="0.9" step="0.05" value="0.7">
+        </div>
+
+        <label class="toggle"><input type="checkbox" id="use-roi" checked> Restrict defects to the category inspection area (ROI)</label>
+
+        <button class="primary" id="run-inspect" disabled>Run inspection</button>
+        <p class="hint">Settings changes re-run automatically once an image is loaded.</p>
+      </aside>
+
+      <div class="results" id="results-inspect">
+        <div class="empty card">
+          <p>Upload a product image to run the full VisionGuard pipeline:</p>
+          <ol>
+            <li>Product classification (YOLO11s-cls)</li>
+            <li>Category-specific inspection area</li>
+            <li>Defect segmentation (YOLOv8s-seg V4)</li>
+            <li>Coverage → severity → PASS / REJECT</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ LIGHTING ============================ -->
+  <section id="tab-lighting" class="panel">
+    <div class="layout">
+      <aside class="card controls">
+        <h2>Lighting robustness</h2>
+        <p class="hint">Re-runs the full pipeline on 5 lighting variants of the same image (the same transforms used in <code>Vision.ipynb</code> to motivate the V4 lighting fine-tune). A robust model gives the same decision for all of them.</p>
+        <label class="drop" id="drop-lighting">
+          <input type="file" id="file-lighting" accept="image/*" hidden>
+          <span class="drop-text">Drop an image here or <u>browse</u></span>
+          <img id="preview-lighting" alt="" hidden>
+        </label>
+        <div class="samples-head"><h2>Test samples</h2></div>
+        <div class="samples" id="samples-lighting"></div>
+        <p class="hint">Uses the category, thresholds and ROI setting from the <b>Inspect</b> tab.</p>
+        <button class="primary" id="run-lighting" disabled>Run lighting test</button>
+      </aside>
+      <div class="results" id="results-lighting">
+        <div class="empty card"><p>Variants: Original · Dark (α 0.70, β −15) · Bright (α 1.20, β +20) · Gamma Dark (γ 1.35) · Gamma Bright (γ 0.75)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ BATCH ============================ -->
+  <section id="tab-batch" class="panel">
+    <div class="card">
+      <div class="batch-head">
+        <div>
+          <h2>Batch evaluation</h2>
+          <p class="hint">Select several images or a whole folder (e.g. an MVTec category or the YOLO <code>images/test</code> folder). Ground truth is guessed from the path — <code>good</code> → Good, MVTec defect names → Defective — and the category from the folder or filename prefix. You can edit both before running.</p>
+        </div>
+        <div class="batch-actions">
+          <button id="load-samples">Load 30 test samples</button>
+          <label class="button">Add images<input type="file" id="file-batch" accept="image/*" multiple hidden></label>
+          <label class="button">Add folder<input type="file" id="dir-batch" webkitdirectory directory multiple hidden></label>
+          <button id="clear-batch" class="ghost">Clear</button>
+          <button id="run-batch" class="primary" disabled>Run batch</button>
+          <button id="csv-batch" class="ghost" disabled>Export CSV</button>
+        </div>
+      </div>
+      <div class="progress" id="batch-progress" hidden><div></div><span></span></div>
+    </div>
+
+    <div id="batch-summary" class="grid-2" hidden>
+      <div class="card">
+        <h3>Quality-control metrics <span class="muted" id="sum-thr"></span></h3>
+        <div class="field inline">
+          <label for="batch-thr">Evaluate at threshold <b id="batch-thr-val">0.090</b></label>
+          <input type="range" id="batch-thr" min="0.005" max="0.6" step="0.005" value="0.09">
+        </div>
+        <div id="cm"></div>
+        <div id="qc-metrics" class="kpis"></div>
+        <p class="hint">Decision = any detection with confidence ≥ threshold (same rule as the notebooks). Moving the slider re-scores instantly from each image’s max confidence; coverage/severity columns reflect the threshold used when the batch ran.</p>
+      </div>
+      <div class="card">
+        <h3>Threshold sweep</h3>
+        <div id="sweep-chart"></div>
+        <div id="sweep-best" class="hint"></div>
+        <h3 style="margin-top:18px">Product classifier</h3>
+        <div id="cls-metrics" class="kpis"></div>
+      </div>
+    </div>
+
+    <div class="card table-wrap">
+      <table id="batch-table">
+        <thead><tr>
+          <th></th><th>File</th><th>True category</th><th>Predicted</th><th>Ground truth</th>
+          <th>Max conf</th><th>Decision</th><th>Severity</th><th>Coverage</th><th>Result</th>
+        </tr></thead>
+        <tbody><tr class="placeholder"><td colspan="10">No images added yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================ ABOUT ============================ -->
+  <section id="tab-about" class="panel">
+    <div class="card">
+      <h2>Inference pipeline</h2>
+      <div class="pipeline">
+        <div class="step"><b>Input image</b><span>any size, BGR</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Product Classifier</b><span>YOLO11s-cls · 224 px · 15 classes</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Inspection ROI</b><span>category-specific mask</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Defect Segmenter V4</b><span>YOLOv8s-seg · 640 px · 1 class</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Coverage</b><span>defect ∩ ROI / ROI</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Decision</b><span>PASS / REJECT · Minor / Severe</span></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Loaded models</h3><div id="model-info">…</div></div>
+      <div class="card"><h3>Inspection area per category</h3><div id="roi-info">…</div></div>
+    </div>
+    <div class="card">
+      <h3>Model lineage (from the notebooks)</h3>
+      <table class="lineage">
+        <thead><tr><th>Model</th><th>Start from</th><th>Data</th><th>Key settings</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>V1</td><td>yolov8s-seg.pt (COCO)</td><td>MVTec 15-cat, 1760 / 378 / 378 (50% good)</td><td>80 epochs, AdamW lr 1e-3, patience 15</td><td>Baseline defect segmenter. Locked conf 0.05</td></tr>
+          <tr><td>V2</td><td>V1 best.pt</td><td>same</td><td>30 epochs, lr 2e-4, strong HSV/geometry aug, mixup 0.1</td><td>External generalisation</td></tr>
+          <tr><td>V3</td><td>V1 best.pt</td><td>+ up to 990 unused <i>good</i> images as hard negatives</td><td>30 epochs, lr 1e-4, light aug</td><td>Fewer false positives</td></tr>
+          <tr class="hl"><td>V4 ✓</td><td>V1 best.pt</td><td>same as V1</td><td>30 epochs, lr 1e-4, hsv_v 0.45, hsv_s 0.45</td><td>Lighting robustness. Locked conf 0.09 (val recall ≥ 95%, best F1) — <b>Vision_V4_best.pt</b></td></tr>
+          <tr class="hl"><td>Classifier ✓</td><td>yolo11s-cls.pt</td><td>All 5354 MVTec images, 70/15/15 per class</td><td>50 epochs, 224 px, AdamW lr 5e-4</td><td>Product recognition — <b>Vision_ProductClassifier_best.pt</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="lightbox" hidden><img alt=""><p></p></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
